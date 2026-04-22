@@ -1,0 +1,42 @@
+import os 
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+stores = [
+{"name": "반야정보통신 검단2호점", "address": "인천 서구 완정로31", "tel": "032-562-9898"},
+{"name": "반야정보통산 검암1호점", "address": "인천 서구 승학로 516", "tel": "032-582-7010"},
+{"name": "반야정보통산 검암2호점", "address": "인천 서구 승학로498", "tel": "032-567-2101"},
+{"name": "반야정보통신 당하1호점", "address": "인천 서구 서곶로782", "tel": "032-569-7080"},
+{"name": "반야정보통신 당하2호점", "address": "인천 서구 서곶로866", "tel": "032-566-2223"},
+{"name": "반야정보통신 청라1호점", "address": "인천 서구 청라라임로85", "tel": "032-567-7771"},
+{"name": "반야정보통신 청라2호점", "address": "인천 서구 푸른로3", "tel": "032-567-8982"},
+{"name": "반야정보통신 청라3호점", "address": "인천 서구 청라커낼로260번길 15", "tel": "032-561-1111"},
+{"name": "반야정보통신 루원시티점", "address": "인천 서구 염곡로 472", "tel": "032-569-5070"},
+]
+
+
+@app.route("/")
+def home():
+    return render_template("index.html", stores=stores)
+
+
+@app.route("/contact", methods=["POST"])
+def contact():
+    name = request.form.get("name")
+    phone = request.form.get("phone")
+    message = request.form.get("message")
+
+    print(f"새 상담 신청: {name} / {phone} / {message}")
+
+    return (
+        f"<h3>{name} 사장님, 상담 신청이 완료되었습니다! 곧 연락드리겠습니다.</h3>"
+        "<a href='/'>홈으로 돌아가기</a>"
+    )
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=10000) # Render 기본 포트인 10000으로 고정
+flask
+gunicorn
+markupsafe==2.0.1
